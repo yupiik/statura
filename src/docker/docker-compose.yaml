@@ -51,6 +51,8 @@ services:
     command: ["executor"]
     environment:
       STATURA_CONFIGURATIONLOCATION: "/opt/yupiik/statura/config/statura-config.json"
+      CHECKS_0_JDBC_USERNAME": "statura"
+      CHECKS_0_JDBC_PASSWORD": "statura"
     volumes:
       - ./custom/postgresql-42.7.13.jar:/opt/yupiik/statura/custom/postgresql-42.7.13.jar:ro
       - ./statura-config.json:/opt/yupiik/statura/config/statura-config.json:ro

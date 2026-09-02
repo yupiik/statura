@@ -6,8 +6,6 @@
       "type": "JDBC",
       "jdbc": {
         "url": "jdbc:postgresql://statura-database:5432/statura",
-        "username": "statura",
-        "password": "statura",
         "validationQuery": "SELECT 1",
         "timeout": "PT30S"
       },
