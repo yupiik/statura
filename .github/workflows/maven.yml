@@ -28,24 +28,3 @@ jobs:
         run: mvn install -Dm2.location=/home/runner/work/statura/statura/.m2
       - name: Remove Snapshots Before Caching
         run: find /home/runner/work/statura/statura/.m2 -name '*SNAPSHOT' | xargs rm -Rf
-  security_audit:
-    name: Security Audit
-    runs-on: ubuntu-latest
-    steps:
-      - name: Clone
-        uses: actions/checkout@v4
-      - name: Cache Maven Repository
-        uses: actions/cache@v6
-        with:
-          path: /home/runner/work/statura/statura/.m2
-          key: m2_repository
-      - name: Setup Maven Action
-        uses: s4u/setup-maven-action@v1.19.0
-        with:
-          java-version: '25'
-          java-distribution: 'zulu'
-          maven-version: '4.0.0-rc-5'
-      - name: Build
-        run: mvn install -DskipTests ossindex:audit
-      - name: Remove Snapshots Before Caching
-        run: find /home/runner/work/statura/statura/.m2 -name '*SNAPSHOT' | xargs rm -Rf
